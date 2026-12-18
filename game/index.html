@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lantern Ledger</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="sky" aria-hidden="true"></div>
+<main id="stage">
+  <section id="screen-title" class="screen">
+    <div class="title-lanterns" aria-hidden="true">
+      <span class="hang h1"></span><span class="hang h2"></span><span class="hang h3"></span>
+      <span class="hang h4"></span><span class="hang h5"></span>
+    </div>
+    <p class="eyebrow">A night-market card duel</p>
+    <h1>Lantern<br>Ledger</h1>
+    <p class="tagline">Out-glow the Ledger Keeper. Every card you play is written
+      in the ledger, and the ledger always collects.</p>
+    <div class="how">
+      <div><b>1</b><span>Spend candlelight to play cards. Ember burns, Tide shields,
+        Grove mends, Star multiplies.</span></div>
+      <div><b>2</b><span>Two cards of one suit in a turn make a Pair (+2).
+        Three different suits light the Festival (+4 and draw).</span></div>
+      <div><b>3</b><span>The Keeper shows its next move. Read it, counter it,
+        and keep your glow above zero.</span></div>
+    </div>
+    <button id="btn-start" class="big-btn">Light the first lantern</button>
+    <p class="keys">Mouse or keys 1-7 to play a card &middot; Space ends the turn &middot; M mutes</p>
+  </section>
+
+  <section id="screen-draft" class="screen hidden">
+    <p class="eyebrow">Before the duel</p>
+    <h2>Choose one keepsake</h2>
+    <p class="tagline">It stays lit for the whole match.</p>
+    <div id="draft-row"></div>
+  </section>
+
+  <section id="screen-table" class="screen hidden">
+    <header id="keeper-bar">
+      <div class="keeper-face" aria-hidden="true"><span class="mask"></span></div>
+      <div class="keeper-meta">
+        <div class="name-row"><span class="who">The Ledger Keeper</span>
+          <span id="keeper-intent" class="intent"></span></div>
+        <div class="glow-row"><span class="glow-label">Glow</span>
+          <div class="glow-track"><div id="keeper-glow-fill" class="glow-fill keeper"></div></div>
+          <span id="keeper-glow-num" class="glow-num"></span>
+          <span id="keeper-shield" class="shield-chip hidden"></span></div>
+      </div>
+      <div id="turn-chip"></div>
+    </header>
+
+    <div id="keeper-hand" aria-label="Keeper hand"></div>
+
+    <div id="table-mid">
+      <div id="played-row" aria-label="Cards played this turn"></div>
+      <div id="combo-banner" class="hidden"></div>
+      <div id="log-line"></div>
+    </div>
+
+    <footer id="player-bar">
+      <div class="player-meta">
+        <div class="name-row"><span class="who">You, the lantern runner</span>
+          <span id="keepsake-chip" class="intent"></span></div>
+        <div class="glow-row"><span class="glow-label">Glow</span>
+          <div class="glow-track"><div id="player-glow-fill" class="glow-fill player"></div></div>
+          <span id="player-glow-num" class="glow-num"></span>
+          <span id="player-shield" class="shield-chip hidden"></span></div>
+      </div>
+      <div id="candle-box" title="Candlelight: energy for this turn"></div>
+      <button id="btn-end" class="big-btn small">End turn</button>
+    </footer>
+
+    <div id="player-hand" aria-label="Your hand"></div>
+    <div id="deck-chip"></div>
+  </section>
+
+  <section id="screen-end" class="screen hidden">
+    <div id="end-lanterns" aria-hidden="true"></div>
+    <p class="eyebrow" id="end-eyebrow"></p>
+    <h2 id="end-title"></h2>
+    <p class="tagline" id="end-text"></p>
+    <div id="end-stats"></div>
+    <button id="btn-again" class="big-btn">Play another night</button>
+  </section>
+</main>
+<div id="floaters" aria-hidden="true"></div>
+<script type="module" src="src/main.js"></script>
+</body>
+</html>
